@@ -1,0 +1,13 @@
+ID;userName;email;fullName;role_code;isActive;lastLoginAt;traveller_ID;createdBy;createdAt;modifiedAt
+66fbac15-0a30-479d-9933-ea28a71a975c;admin;admin@anubhav-travel.com;Anubhav Kumar;ADMIN;true;2026-12-05T18:42:00Z;;system@anubhav-travel.com;2025-12-01T08:00:00Z;2026-12-05T18:42:00Z
+399396fb-468a-47a0-a0a8-a1c80838b48b;sunita.rao;sunita.rao@anubhav-travel.com;Sunita Rao;ADMIN;true;2026-12-04T10:15:00Z;;admin@anubhav-travel.com;2025-12-10T09:30:00Z;2026-12-04T10:15:00Z
+2ef91df1-7c97-4f94-affa-a3f0cb202d51;agent1;agent1@anubhav-travel.com;David Thompson;AGENT;true;2026-12-05T15:05:00Z;;admin@anubhav-travel.com;2026-01-05T09:00:00Z;2026-12-05T15:05:00Z
+54861bcc-6c06-4919-97de-3641c89b4e1e;agent2;agent2@anubhav-travel.com;Elena Petrova;AGENT;true;2026-12-03T12:50:00Z;;admin@anubhav-travel.com;2026-01-05T09:10:00Z;2026-12-03T12:50:00Z
+c66e40ac-fe98-452d-a454-52ef22b581c7;agent3;agent3@anubhav-travel.com;Kenji Watanabe;AGENT;false;2026-10-12T07:20:00Z;;admin@anubhav-travel.com;2026-01-05T09:20:00Z;2026-10-30T11:00:00Z
+22a641d3-3c07-4138-8a00-21aa03219191;aarav.sharma;aarav.sharma@example.com;Aarav Sharma;TRAVELLER;true;2026-12-05T08:25:00Z;9586add8-112f-4fd2-adf3-75a3cacc5cd1;agent1@anubhav-travel.com;2026-01-12T09:20:00Z;2026-12-05T08:25:00Z
+fbc7983b-b3a9-4069-a3bf-4cd75862c735;priya.nair;priya.nair@example.com;Priya Nair;TRAVELLER;true;2026-12-04T19:40:00Z;8d121502-21b7-4d52-82c3-9bf0e5656564;agent1@anubhav-travel.com;2026-01-19T10:10:00Z;2026-12-04T19:40:00Z
+818cbb81-8365-432a-90dc-ce5798f34a9c;james.carter;james.carter@carterlogistics.com;James Carter;TRAVELLER;true;2026-12-02T21:10:00Z;13d06a54-afd7-4f31-a932-f337ffa3be21;agent2@anubhav-travel.com;2026-02-03T13:45:00Z;2026-12-02T21:10:00Z
+462bc58a-af5d-428f-9666-e3decf08b476;emily.johnson;emily.johnson@example.com;Emily Johnson;TRAVELLER;true;2026-12-01T14:35:00Z;996c814b-be2d-401b-8622-99436a8e432d;agent2@anubhav-travel.com;2026-02-17T11:25:00Z;2026-12-01T14:35:00Z
+e733905e-bf12-4e68-a34d-6410f9ef8a84;sofia.rossi;sofia.rossi@example.it;Sofia Rossi;TRAVELLER;false;2026-09-13T16:00:00Z;2fdb78e8-b88d-44ea-abe3-909f5e137911;agent3@anubhav-travel.com;2026-03-22T08:35:00Z;2026-09-14T10:00:00Z
+a08fde34-c509-43bc-bc13-d883c393f961;hiroshi.tanaka;h.tanaka@tanaka-trading.jp;Hiroshi Tanaka;TRAVELLER;true;2026-12-05T01:55:00Z;374fd0df-56de-4506-8e42-1e5d67bfaefb;agent3@anubhav-travel.com;2026-04-05T07:55:00Z;2026-12-05T01:55:00Z
+87c42ba0-cc61-4075-8a36-9352bdc1be1d;isabella.garcia;isabella.garcia@example.es;Isabella Garcia;TRAVELLER;true;2026-12-03T20:30:00Z;38d83f8c-f3e6-4aca-bda3-c0ccc6c96fbc;agent1@anubhav-travel.com;2026-06-09T14:10:00Z;2026-12-03T20:30:00Z
