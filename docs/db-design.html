@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vacation &amp; Traveller Management - SAP CAP Database Design</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;width:1920px;min-height:1280px;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#f8fafc,#e2e8f0);color:#0f172a;position:relative}
+  header{padding:48px 60px 24px;border-bottom:4px solid #1e3a8a;margin:0 60px}
+  header{padding-left:0}
+  h1{font-size:48px;margin:0;color:#1e3a8a;letter-spacing:1px}
+  .sub{font-size:28px;margin-top:6px;color:#3b82f6;font-weight:600}
+  .brand{position:absolute;top:40px;right:40px;background:linear-gradient(135deg,#fde68a,#f59e0b);border-radius:12px;padding:14px 26px;text-align:right;box-shadow:0 4px 12px rgba(0,0,0,.18);border:2px solid #1e3a8a}
+  .brand b{display:block;font-size:32px;color:#1e3a8a;text-shadow:1px 1px 2px rgba(0,0,0,.25)}
+  .brand span{font-size:22px;font-weight:700;color:#1e3a8a}
+  .ribbon{position:absolute;top:-14px;right:18px;background:#dc2626;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:2px}
+  .row{display:flex;gap:30px;padding:30px 60px;align-items:flex-start}
+  .side{width:360px;display:flex;flex-direction:column;gap:24px}
+  .box{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:20px 24px;border:2px solid #cbd5e1}
+  .box h3{margin:0 0 12px;font-size:24px;color:#1e3a8a}
+  .stat{display:flex;justify-content:space-between;font-size:20px;padding:5px 0;border-bottom:1px dashed #e2e8f0}
+  .stat b{color:#1e3a8a}
+  .lg{display:flex;align-items:center;gap:12px;font-size:19px;margin:8px 0;padding:6px 10px;border-radius:8px;background:#f8fafc}
+  .sw{width:26px;height:26px;border-radius:6px;border:3px solid}
+  .diagram{flex:1;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:2px solid #cbd5e1;padding:20px;overflow:hidden}
+  .diagram svg{width:100%!important;height:auto!important;max-width:none!important}
+  footer{margin-top:20px;height:120px;background:linear-gradient(90deg,#1e3a8a,#3b82f6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  footer b{font-size:36px;letter-spacing:2px}
+  footer span{font-size:22px;opacity:.95;margin-top:4px}
+  footer i{position:absolute;font-style:normal;font-size:44px;opacity:.35;top:30px}
+</style></head><body>
+<header><h1>VACATION &amp; TRAVELLER MANAGEMENT</h1><div class="sub">SAP CAP Database Design</div></header>
+<div class="brand"><div class="ribbon">TUTORIAL</div><b>🎬 Anubhav Trainings</b><span>Claude Tutorials</span></div>
+<div class="row">
+  <div class="side">
+    <div class="box"><h3>📊 Statistics</h3>
+      <div class="stat">Total Entities<b>8</b></div>
+      <div class="stat">Code Lists<b>3</b></div>
+      <div class="stat">Total Fields<b>51</b></div>
+      <div class="stat">Total Relationships<b>7</b></div>
+      <div class="stat">Generated<b>2026-12-06</b></div>
+    </div>
+    <div class="box"><h3>🎨 Entity Types</h3>
+      <div class="lg"><div class="sw" style="background:#dbeafe;border-color:#1d4ed8"></div>Code Lists</div>
+      <div class="lg"><div class="sw" style="background:#dcfce7;border-color:#15803d"></div>Main Entities</div>
+      <div class="lg"><div class="sw" style="background:#fef9c3;border-color:#a16207"></div>Supporting Entities</div>
+      <div class="lg"><div class="sw" style="background:#ede9fe;border-color:#6d28d9"></div>User Management</div>
+    </div>
+    <div class="box"><h3>🔑 Symbols</h3>
+      <div class="lg"><b>PK</b> Primary key</div>
+      <div class="lg"><b>FK</b> Foreign key</div>
+      <div class="lg"><b>"mandatory"</b> @mandatory field</div>
+      <div class="lg"><b>"etag"</b> @odata.etag</div>
+    </div>
+    <div class="box"><h3>🔗 Relationships</h3>
+      <div class="lg">Composition: Travellers owns Contacts, Vacations and Destinations (deep insert / delete)</div>
+      <div class="lg">Association: code lists and AppUsers → Travellers</div>
+      <div class="lg" style="display:block;line-height:1.6;white-space:nowrap"><b>||--o{</b>&nbsp; one to many<br><b>}o--||</b>&nbsp; many to one<br><b>}o--o|</b>&nbsp; many to zero-or-one</div>
+    </div>
+  </div>
+  <div class="diagram"><pre class="mermaid">erDiagram
+    Travellers ||--o{ Contacts : "contacts (composition)"
+    Travellers ||--o{ Vacations : "vacations (composition)"
+    Travellers ||--o| Destinations : "address (composition)"
+    Travellers }o--|| TravellerStatus : "status"
+    Contacts }o--|| AddressTypes : "type"
+    AppUsers }o--|| Roles : "role"
+    AppUsers }o--o| Travellers : "traveller (optional)"
+
+    Travellers {
+        UUID ID PK
+        String userName "mandatory"
+        String firstName
+        String lastName
+        String gender
+        Integer age
+        String status_code FK
+        UUID address_ID FK
+        DateTime createdAt
+        String createdBy
+        DateTime modifiedAt "etag"
+        String modifiedBy
+    }
+    Destinations {
+        UUID ID PK
+        String address
+        String city
+        String postalCode
+        String country
+        UUID traveller_ID FK
+    }
+    Contacts {
+        UUID ID PK
+        String type_code FK
+        String address
+        UUID traveller_ID FK
+    }
+    Vacations {
+        UUID ID PK
+        String name
+        Decimal budget
+        String currency_code FK
+        String description
+        DateTime startsAt
+        DateTime endsAt
+        UUID traveller_ID FK
+    }
+    AppUsers {
+        UUID ID PK
+        String userName "mandatory"
+        String email "mandatory"
+        String fullName
+        String role_code FK
+        Boolean isActive
+        DateTime lastLoginAt
+        UUID traveller_ID FK
+        DateTime createdAt
+        String createdBy
+        DateTime modifiedAt
+        String modifiedBy
+    }
+    AddressTypes {
+        String code PK
+        String name
+        String descr
+    }
+    TravellerStatus {
+        String code PK
+        String name
+        String descr
+    }
+    Roles {
+        String code PK
+        String name
+        String descr
+    }
+
+    classDef codelist fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#0f172a
+    classDef main fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#0f172a
+    classDef support fill:#fef9c3,stroke:#a16207,stroke-width:3px,color:#0f172a
+    classDef users fill:#ede9fe,stroke:#6d28d9,stroke-width:3px,color:#0f172a
+    class AddressTypes,TravellerStatus,Roles codelist
+    class Travellers,Vacations main
+    class Contacts,Destinations support
+    class AppUsers users
+</pre></div>
+</div>
+<footer><i style="left:60px">📚</i><i style="left:200px">🎓</i><b>ANUBHAV TRAININGS — CLAUDE TUTORIALS</b><span>SAP CAP Database Design Tutorial Series</span><i style="right:200px">▶️</i><i style="right:60px">🎬</i></footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{fontSize:'20px',fontFamily:'Segoe UI, Arial, sans-serif',primaryColor:'#ffffff',lineColor:'#1e3a8a'},er:{useMaxWidth:false,fontSize:20,entityPadding:18}});</script>
+</body></html>
